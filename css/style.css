@@ -226,3 +226,26 @@ html.glitch body { animation: glitch .3s infinite; }
   .fade-up, .reveal { opacity: 1; transform: none; }
 }
 .about > p.cmt { font-size: 13px; color: var(--primary); }
+
+/* ---------- Hero próprio (2 colunas) ---------- */
+.hero2 { max-width: 72rem; width: 100%; text-align: left; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
+.kicker { font-family: var(--mono); font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: .5rem; border: 1px solid #262626; border-radius: 999px; padding: .3rem .8rem; margin-bottom: 1.6rem; }
+.kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: #3fb950; box-shadow: 0 0 10px #3fb950; animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.h-name { font-size: clamp(3.4rem, 9vw, 6.5rem); line-height: .92; font-weight: 800; letter-spacing: -.04em; margin-bottom: 1.6rem; }
+.h-name .out { color: transparent; -webkit-text-stroke: 2px var(--primary); }
+.h-name .pt { color: var(--primary); }
+.hero2 .hero-p { margin: 0 0 2rem; max-width: 34rem; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.btn-ghost { color: var(--text, #f5f5f5); text-decoration: none; font-weight: 500; padding: .9rem 1.2rem; border: 1px solid #333; border-radius: 8px; transition: .2s; }
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.id-card { background: #0c0c0c; border: 1px solid #262626; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px -20px rgba(255,153,0,.25); transform: rotate(1.5deg); transition: transform .4s; }
+.id-card:hover { transform: rotate(0); }
+.id-bar { display: flex; align-items: center; gap: 6px; padding: .7rem 1rem; border-bottom: 1px solid #1f1f1f; background: #111; }
+.id-bar i { width: 10px; height: 10px; border-radius: 50%; background: #333; }
+.id-bar i:first-child { background: var(--primary); }
+.id-bar span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: .6rem; }
+.id-card pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.75; padding: 1.2rem 1.3rem; margin: 0; white-space: pre-wrap; color: #bbb; }
+.id-card k { color: var(--accent); } .id-card v { color: #e6e6e6; }
+.id-foot { font-family: var(--mono); font-size: 12px; color: var(--primary); padding: 0 1.3rem 1rem; cursor: pointer; user-select: none; }
+@media (max-width: 860px) { .hero2 { grid-template-columns: 1fr; gap: 2.5rem; } .id-card { transform: none; } }
