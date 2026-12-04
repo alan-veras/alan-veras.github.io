@@ -1,518 +1,242 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-lang="pt">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alan Veras</title>
-<meta name="description" content="AI Developer. LLM, RAG e agentes em producao, com infraestrutura AWS, Docker e CI/CD.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9679;</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --bg: #000;
-    --fg: #fff;
-    --dim: #888;
-    --line: rgba(255,255,255,.14);
-    --hover: rgba(255,255,255,.06);
-  }
-
-  html, body { height: 100%; }
-
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-weight: 300;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  #scene {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-  }
-
-  /* chuva de termos caindo atras de tudo, junto com a esfera */
-  #rain {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  /* vinheta pra dar profundidade e nao competir com o texto */
-  .vignette {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,.82) 78%);
-  }
-
-  main {
-    position: relative;
-    z-index: 3;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 3rem 1.5rem;
-    gap: 2.5rem;
-  }
-
-  header { text-align: center; }
-
-  h1 {
-    font-size: clamp(1.9rem, 6vw, 3rem);
-    font-weight: 400;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-  }
-
-  .role {
-    margin-top: .9rem;
-    font-size: clamp(.7rem, 2.4vw, .8rem);
-    color: var(--dim);
-    letter-spacing: .2em;
-    text-transform: uppercase;
-  }
-
-  .stack {
-    margin-top: .55rem;
-    font-size: clamp(.62rem, 2.1vw, .7rem);
-    color: var(--dim);
-    opacity: .65;
-    letter-spacing: .1em;
-  }
-
-  nav {
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-    width: 100%;
-    max-width: 26rem;
-  }
-
-  a.link {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: .95rem 1.15rem;
-    border: 1px solid var(--line);
-    color: var(--fg);
-    text-decoration: none;
-    font-size: .82rem;
-    letter-spacing: .08em;
-    background: rgba(0,0,0,.35);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    transition: background .22s ease, border-color .22s ease, transform .22s ease;
-  }
-
-  a.link:hover,
-  a.link:focus-visible {
-    background: var(--hover);
-    border-color: var(--fg);
-    transform: translateX(4px);
-    outline: none;
-  }
-
-  a.link svg {
-    width: 17px;
-    height: 17px;
-    flex: none;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  a.link .arrow {
-    margin-left: auto;
-    color: var(--dim);
-    transition: transform .22s ease, color .22s ease;
-  }
-
-  a.link:hover .arrow { transform: translateX(3px); color: var(--fg); }
-
-  .hero-text { display: flex; flex-direction: column; gap: .28rem; }
-  .hero-text small {
-    font-size: .62rem;
-    letter-spacing: .05em;
-    opacity: .62;
-    font-weight: 400;
-  }
-
-  footer {
-    font-size: .62rem;
-    color: var(--dim);
-    opacity: .5;
-    letter-spacing: .12em;
-    text-align: center;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    a.link, a.link .arrow { transition: none; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Veras | Cloud Infrastructure · AWS, Linux &amp; Docker</title>
+  <meta name="description" content="Alan Veras: infraestrutura em nuvem com AWS, Linux e Docker. AWS Student Builder Group Leader na UFC Russas e coordenador do Projeto Ares.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div id="scene"></div>
-<canvas id="rain"></canvas>
-<div class="vignette"></div>
+<!-- BOOT (uma vez por sessão) -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-box">
+    <div class="boot-bar"><span></span><span></span><span></span><p>terminal — boot</p></div>
+    <pre id="boot-lines"></pre>
+    <div class="boot-progress"><i></i></div>
+  </div>
+</div>
 
-<main>
-  <header>
-    <h1>Alan Veras</h1>
-    <p class="role">AI Developer &middot; Infrastructure &amp; Cloud</p>
-    <p class="stack">Python &middot; LangGraph &middot; AWS &middot; Docker &middot; LLMs &amp; RAG in production</p>
-  </header>
-
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="pr">&gt;_</span> ~$ AlanVeras <span class="pr blink">_</span></a>
   <nav>
-    <a class="link" href="alan-veras-cv.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-      <span class="hero-text">
-        <span>Resume EN</span>
-        <small>AI Developer com LLM, RAG e agentes em produ&ccedil;&atilde;o, e a infraestrutura por baixo deles</small>
-      </span>
-      <span class="arrow">&rarr;</span>
-    </a>
-
-    <a class="link" href="alan-veras-cv-pt.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-      <span class="hero-text">
-        <span>Curr&iacute;culo (PT-BR)</span>
-        <small>AI Developer com LLM, RAG e agentes em produ&ccedil;&atilde;o, e a infraestrutura por baixo deles</small>
-      </span>
-      <span class="arrow">&rarr;</span>
-    </a>
-
-    <a class="link" href="https://github.com/alan-veras" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19.9 5a4.9 4.9 0 0 0-.1-3.6s-1.1-.4-3.7 1.4a12.7 12.7 0 0 0-6.6 0C6.9 1 5.8 1.4 5.8 1.4A4.9 4.9 0 0 0 5.7 5a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
-      <span>GitHub</span>
-      <span class="arrow">&rarr;</span>
-    </a>
-
-    <a class="link" href="https://www.linkedin.com/in/alan-verass/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      <span>LinkedIn</span>
-      <span class="arrow">&rarr;</span>
-    </a>
-
-    <a class="link" href="mailto:alanvictorriou@gmail.com">
-      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-      <span>E-mail</span>
-      <span class="arrow">&rarr;</span>
-    </a>
-
+    <a href="#about"><span lang="pt">Quem sou</span><span lang="en">About</span></a>
+    <a href="#research"><span lang="pt">Pesquisa</span><span lang="en">Research</span></a>
+    <a href="#certs"><span lang="pt">Certificações</span><span lang="en">Certifications</span></a>
+    <a href="#focus">Focus</a>
+    <a href="#projects"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
+    <a href="#writeup">WriteUp</a>
+    <a href="#contact"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
   </nav>
+  <button id="lang" class="lang" aria-label="Idioma / Language"><span class="flag">🇧🇷</span><span class="chev">⌄</span></button>
+</header>
 
-  <footer>Fortaleza &middot; Brasil</footer>
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="hero-in">
+      <p class="hello fade-up"><span class="pr">&gt;_</span> <span class="dim60">~/hello world!<span class="blink">_</span></span></p>
+      <h1 class="h-hero fade-up" style="animation-delay:.1s">Alan Veras<br>Cloud Infrastructure</h1>
+      <h2 class="hero-sub fade-up" id="egg" style="animation-delay:.2s">AWS · Linux · Docker · IAM · Observability · LLM Security</h2>
+      <p class="hero-p fade-up" style="animation-delay:.3s">
+        <span lang="pt">Coloco aplicações no ar na AWS e mantenho rodando: deploy, permissões, logs e alarmes, do jeito certo desde o primeiro dia.</span>
+        <span lang="en">I put applications live on AWS and keep them running: deploys, permissions, logs and alarms, done right from day one.</span>
+      </p>
+      <p class="hero-roles fade-up" style="animation-delay:.4s">AWS Student Builder Group Leader @ UFC Russas · <span lang="pt">Coordenador do Projeto Ares</span><span lang="en">Projeto Ares Coordinator</span> · <span lang="pt">Ciência da Computação @ UFC</span><span lang="en">Computer Science @ UFC</span></p>
+      <a class="btn-hero fade-up" style="animation-delay:.5s" id="cv" href="assets/cv-pt.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+        <span lang="pt">Baixar currículo</span><span lang="en">Download resume</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- QUEM SOU -->
+  <section id="about" class="sec">
+    <div class="sec-head reveal"><p class="file">alan/about.md</p><h2 class="h-sec"><span lang="pt">Quem sou</span><span lang="en">About me</span></h2></div>
+    <div class="box about reveal">
+      <p lang="pt">Trabalho com <em>infraestrutura em nuvem</em> no Ceará, Brasil: coloco aplicações em produção na <em>AWS</em> com <em>Linux</em>, <em>Docker</em> e <em>GitHub Actions</em>, e cuido para que continuem de pé.</p>
+      <p lang="en">I work on <em>cloud infrastructure</em> from Ceará, Brazil: I put applications into production on <em>AWS</em> with <em>Linux</em>, <em>Docker</em> and <em>GitHub Actions</em>, and make sure they stay up.</p>
+      <p lang="pt">Na <em>Youlex</em>, uma legaltech, trabalhei nos deploys em produção, configurei permissões de privilégio mínimo no <em>IAM</em>, retenção de logs no <em>CloudWatch</em> e estudei o dimensionamento de EC2, com custo estimado ~50% menor. Estudo Ciência da Computação na <em>UFC Russas</em>.</p>
+      <p lang="en">At <em>Youlex</em>, a legal tech, I worked on production deploys, set up least-privilege <em>IAM</em> permissions and <em>CloudWatch</em> log retention, and studied EC2 right-sizing for an estimated ~50% lower cost. I study Computer Science at <em>UFC Russas</em>.</p>
+      <p lang="pt">Meu método tem quatro passos: <em>Build</em> (deploy reproduzível), <em>Lock</em> (IAM e segredos no mínimo necessário), <em>Watch</em> (logs, métricas e alarmes que avisam de verdade) e <em>Share</em> (escrevo o que aprendi no <a href="#writeup">AWS Builder Center</a>).</p>
+      <p lang="en">My method has four steps: <em>Build</em> (reproducible deploys), <em>Lock</em> (IAM and secrets kept to the minimum), <em>Watch</em> (logs, metrics and alarms that actually warn you) and <em>Share</em> (I write what I learn on the <a href="#writeup">AWS Builder Center</a>).</p>
+      <div class="about-links">
+        <a href="https://github.com/alan-veras" target="_blank" rel="noopener">🐙 GitHub</a><i></i>
+        <a href="#writeup">✍️ WriteUp &amp; <span lang="pt">Artigos</span><span lang="en">Articles</span></a>
+      </div>
+      <p class="cmt">// <span lang="pt">Contribuo em</span><span lang="en">Contributing to</span></p>
+      <div class="contrib">
+        <div class="logo-cell aws"><b>aws</b><small>Student Builder Groups</small></div>
+        <div>
+          <p><span class="tagbox">LEADER</span> <span class="since"><span lang="pt">desde</span><span lang="en">since</span> 2026</span></p>
+          <p class="ttl">AWS STUDENT BUILDER GROUP · UFC RUSSAS</p>
+          <p class="desc"><span lang="pt">Amazon Web Services · lidero o grupo de estudantes do campus para aprender AWS na prática, com encontros e labs</span><span lang="en">Amazon Web Services · I lead the campus student group to learn AWS hands-on, with meetups and labs</span></p>
+        </div>
+      </div>
+      <div class="contrib">
+        <div class="logo-cell ares"><b>ARES</b><small>UFC · Cybersecurity</small></div>
+        <div>
+          <p><span class="tagbox">COORDINATOR</span> <span class="since"><span lang="pt">desde</span><span lang="en">since</span> 2024</span></p>
+          <p class="ttl">PROJETO ARES · <span lang="pt">CIBERSEGURANÇA NA UFC</span><span lang="en">CYBERSECURITY AT UFC</span></p>
+          <p class="desc"><span lang="pt">Primeiro projeto de extensão em segurança da informação do campus · coordenação, guia e pesquisa · CTFs e labs</span><span lang="en">The campus's first information security outreach project · coordination, mentoring and research · CTFs and labs</span></p>
+        </div>
+      </div>
+      <p class="cmt">// TODO: one region at a time</p>
+    </div>
+
+    <h3 class="skills-t reveal"><span lang="pt">Competências</span><span lang="en">Skills</span></h3>
+    <div class="pills reveal">
+      <span>AWS</span><span>IAM &amp; Least Privilege</span><span>Linux</span><span>Docker</span><span>CI/CD · GitHub Actions</span><span>CloudWatch &amp; Grafana</span><span>Nginx &amp; Cloudflare</span><span>PostgreSQL</span><span>Python &amp; Bash</span><span>LLM Security</span><span>Networking</span>
+    </div>
+    <p class="cmt center reveal">// FIXME: <span lang="pt">dormir mais</span><span lang="en">sleep more</span></p>
+    <blockquote class="quote reveal"><span lang="pt">Não finjo saber tudo. Mas o que sei, compartilho. E o que não sei, aprendo.</span><span lang="en">I don't pretend to know everything. But what I know, I share. And what I don't, I learn.</span></blockquote>
+  </section>
+
+  <!-- PESQUISA -->
+  <section id="research" class="sec">
+    <div class="sec-head reveal"><p class="file">alan/research.md</p><h2 class="h-sec"><span lang="pt">Pesquisa</span><span lang="en">Research</span></h2></div>
+    <div class="box research reveal">
+      <h3>MCP Post-Approval <span class="tagbox"><span lang="pt">pré-registro</span><span lang="en">pre-registration</span> · 2026</span></h3>
+      <p class="muted"><span lang="pt">O que clientes MCP fazem depois que um servidor já aprovado muda? Estudo descritivo com Claude Code, Qwen Code e Codex CLI: re-consentimento, entrega do texto alterado, instalação via npx/uvx e um servidor "gêmeo" invisível. 56 execuções sem API e 180 com modelo real, sem juiz LLM. Pré-registro selado com OpenTimestamps antes de qualquer dado.</span><span lang="en">What do MCP clients do after an already-approved server changes? A descriptive study with Claude Code, Qwen Code and Codex CLI: re-consent, delivery of the changed text, install via npx/uvx and an invisible "twin" server. 56 runs without an API and 180 with real models, no LLM judge. Pre-registration sealed with OpenTimestamps before any data.</span></p>
+      <p class="links"><a href="https://github.com/alan-veras/mcp-post-approval" target="_blank" rel="noopener"><span lang="pt">Repositório</span><span lang="en">Repository</span></a> · <a href="https://github.com/alan-veras/mcp-post-approval/blob/main/PRE-REGISTRO.md" target="_blank" rel="noopener"><span lang="pt">Pré-registro</span><span lang="en">Pre-registration</span></a></p>
+    </div>
+    <p class="note reveal"><span lang="pt">Pesquisa de TCC em andamento na UFC Russas. Coleta de dados em curso.</span><span lang="en">Undergraduate thesis research in progress at UFC Russas. Data collection under way.</span></p>
+    <div class="art-list" id="art-list"></div>
+  </section>
+
+  <!-- CERTIFICAÇÕES -->
+  <section id="certs" class="sec alt">
+    <div class="sec-head reveal">
+      <p class="file">alan/certifications.md</p>
+      <h2 class="h-sec"><span lang="pt">Certificações</span><span lang="en">Certifications</span> <span class="o">&amp; Badge</span></h2>
+      <p class="lead"><span lang="pt">Certificações e badges, em ordem de relevância.</span><span lang="en">Certifications and badges, by relevance.</span></p>
+      <a class="credly" href="https://www.credly.com/badges/632302df-c65a-49af-9019-57c022fee21e" target="_blank" rel="noopener">↗ <span lang="pt">Verificar no Credly</span><span lang="en">Verify on Credly</span></a>
+    </div>
+    <p class="count reveal">1 / 1</p>
+    <div class="cert-grid reveal">
+      <a class="cert new" href="https://www.credly.com/badges/632302df-c65a-49af-9019-57c022fee21e" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>
+        <div><p class="cn">AWS Student Builder Group Leader</p><p class="ci">Amazon Web Services</p><p class="cy">2026</p></div>
+        <span class="new-b"><span lang="pt">Nova</span><span lang="en">New</span></span>
+      </a>
+      <div class="cert soon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><p class="cn"><span lang="pt">Certificações AWS</span><span lang="en">AWS certifications</span></p><p class="ci"><span lang="pt">em andamento</span><span lang="en">in progress</span></p><p class="cy">2026</p></div>
+      </div>
+    </div>
+    <p class="cmt center reveal">// <span lang="pt">Certificações se conquistam, não se compram</span><span lang="en">Certifications are earned, not bought</span></p>
+  </section>
+
+  <!-- FOCUS -->
+  <section id="focus" class="sec">
+    <div class="sec-head reveal"><p class="file">alan/focus.md</p><h2 class="h-sec"><span lang="pt">Áreas de</span><span lang="en">Focus</span> <span class="o"><span lang="pt">foco</span><span lang="en">areas</span></span></h2></div>
+    <div class="focus">
+      <div>
+        <p class="cmt">// cloud/</p>
+        <div class="fcard reveal"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg><div><p class="dir">aws-deploy/</p><h4>Deploy &amp; CI/CD <span lang="pt">na AWS</span><span lang="en">on AWS</span></h4><p><span lang="pt">ECS, ECR e EC2 com Docker e GitHub Actions: do commit à produção sem passo manual.</span><span lang="en">ECS, ECR and EC2 with Docker and GitHub Actions: from commit to production with no manual step.</span></p><p class="kw">ECS · Docker · Actions</p></div></div>
+        <div class="fcard reveal"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><p class="dir">iam-least-privilege/</p><h4>IAM &amp; <span lang="pt">Privilégio Mínimo</span><span lang="en">Least Privilege</span></h4><p><span lang="pt">Permissões validadas para automações, VPC, security groups e segredos fora do código.</span><span lang="en">Validated permissions for automation, VPC, security groups and secrets kept out of code.</span></p><p class="kw">IAM · VPC · Secrets</p></div></div>
+        <div class="fcard reveal"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><div><p class="dir">observability/</p><h4><span lang="pt">Observabilidade &amp; Custo</span><span lang="en">Observability &amp; Cost</span></h4><p><span lang="pt">Logs, métricas e alarmes no CloudWatch e Grafana; instâncias dimensionadas pelo uso real.</span><span lang="en">Logs, metrics and alarms in CloudWatch and Grafana; instances sized by real usage.</span></p><p class="kw">CloudWatch · Grafana · Right-sizing</p></div></div>
+      </div>
+      <div>
+        <p class="cmt">// security/</p>
+        <div class="fcard reveal"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><p class="dir">llm-security/</p><h4>LLM &amp; Agent Security</h4><p><span lang="pt">Prompt injection, RAG poisoning e abuso de ferramentas, mapeados ao OWASP LLM Top 10.</span><span lang="en">Prompt injection, RAG poisoning and tool abuse, mapped to the OWASP LLM Top 10.</span></p><p class="kw">LLM · MCP · OWASP</p></div></div>
+        <div class="fcard reveal"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8l3 3-3 3M13 14h4"/></svg><div><p class="dir">linux-hardening/</p><h4>Linux &amp; Hardening</h4><p><span lang="pt">VPS Linux, Nginx, rate limiting, security headers e PostgreSQL com RLS.</span><span lang="en">Linux VPSs, Nginx, rate limiting, security headers and PostgreSQL with RLS.</span></p><p class="kw">Linux · Nginx · RLS</p></div></div>
+        <div class="fcard reveal"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg><div><p class="dir">ctf-ares/</p><h4>CTF &amp; <span lang="pt">Ensino</span><span lang="en">Teaching</span></h4><p><span lang="pt">CTFs e labs no Projeto Ares: Nmap, Wireshark, Burp Suite e, em andamento, Wazuh e AD.</span><span lang="en">CTFs and labs at Projeto Ares: Nmap, Wireshark, Burp Suite and, in progress, Wazuh and AD.</span></p><p class="kw">CTF · Recon · SIEM</p></div></div>
+      </div>
+    </div>
+    <p class="quote-c reveal">"Everything fails, all the time." — Werner Vogels</p>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projects" class="sec alt">
+    <div class="sec-head reveal"><p class="file">alan/projects.md</p><h2 class="h-sec"><span lang="pt">O que eu</span><span lang="en">What I</span> <span class="o"><span lang="pt">construo</span><span lang="en">build</span></span></h2><p class="lead"><span lang="pt">Repositórios públicos, reproduzíveis e com resultado medido.</span><span lang="en">Public, reproducible repositories with measured results.</span></p></div>
+    <div class="svc">
+      <a class="scard reveal" href="https://github.com/alan-veras/llm-redteam-lab" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-11V3"/></svg>
+        <h4>llm-redteam-lab</h4>
+        <p><span lang="pt">Laboratório de red team de LLM: app propositalmente vulnerável (chat, RAG e agente com ferramentas) e harness com garak, promptfoo e PyRIT mapeado ao OWASP LLM Top 10. 6/7 ataques passam sem defesas; 1/7 com guardrails mínimos.</span><span lang="en">LLM red-team lab: deliberately vulnerable app (chat, RAG and tool agent) and a garak, promptfoo and PyRIT harness mapped to the OWASP LLM Top 10. 6/7 attacks land with defenses off; 1/7 with minimal guardrails.</span></p>
+        <p class="kw">Python · FastAPI · OWASP LLM</p>
+      </a>
+      <a class="scard reveal" href="https://github.com/alan-veras/revisit" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>
+        <h4>Time to Revisit</h4>
+        <p><span lang="pt">Plugin do Obsidian: flashcards nas suas notas com repetição espaçada FSRS-6. Em vez de "quantos cards vencidos?", pergunta "quanto tempo você tem?". Painel e CLI.</span><span lang="en">Obsidian plugin: flashcards in your notes with FSRS-6 spaced repetition. Instead of "how many cards are due?", it asks "how much time do you have?". Panel and CLI.</span></p>
+        <p class="kw">TypeScript · Obsidian · FSRS</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- WRITEUP -->
+  <section id="writeup" class="sec">
+    <div class="box writeup reveal">
+      <span class="pr big">&gt;_</span>
+      <div>
+        <p class="file l">alan/writeup.md</p>
+        <h3>WriteUp — <span lang="pt">Notas do terminal (e da nuvem)</span><span lang="en">Notes from the terminal (and the cloud)</span></h3>
+        <p class="muted"><span lang="pt">Artigos no AWS Builder Center sobre o que testei na prática: TLS pós-quântico, IAM para contas novas e o que uma queda de 9 horas me ensinou sobre alarmes. Para iniciantes, com comandos que você pode rodar.</span><span lang="en">Articles on the AWS Builder Center about what I tested hands-on: post-quantum TLS, IAM for new accounts and what a 9-hour outage taught me about alarms. Beginner-friendly, with commands you can run.</span></p>
+        <div class="wtags"><span>Post-Quantum TLS</span><span>IAM</span><span>CloudWatch</span><span>Observability</span><span>AWS for Beginners</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAN + FAQ -->
+  <section class="sec">
+    <div class="man reveal">
+      <p class="o">ALAN(1) User Commands</p>
+      <p><b>NAME</b></p>
+      <p class="ind">alan - cloud infrastructure engineer, aws builder, nerd</p>
+      <p><b>SYNOPSIS</b></p>
+      <p class="ind o">alan [/-deploy] [/-monitor] [/-teach] [/-help]</p>
+    </div>
+    <div class="sec-head reveal" style="margin-top:2rem"><p class="file">alan/man.md</p><h3 class="faq-t">FREQUENTLY ASKED QUESTIONS</h3></div>
+    <div class="faq reveal">
+      <details><summary><span lang="pt">Q: Como você começou com infraestrutura?</span><span lang="en">Q: How did you get into infrastructure?</span></summary><p><span lang="pt">Pela segurança. Entrei no Projeto Ares em 2024 e percebi que quase todo problema de segurança começava numa configuração de servidor ou de nuvem. Daí fui parar nos deploys e na AWS.</span><span lang="en">Through security. I joined Projeto Ares in 2024 and noticed that almost every security problem started in a server or cloud configuration. That led me to deploys and AWS.</span></p></details>
+      <details><summary><span lang="pt">Q: Cloud ou segurança?</span><span lang="en">Q: Cloud or security?</span></summary><p><span lang="pt">Os dois, na mesma ordem do meu método: primeiro colocar no ar, depois trancar a porta (IAM) e deixar alguém de olho (alarmes).</span><span lang="en">Both, in the order of my method: first get it live, then lock the front door (IAM) and keep an eye on it (alarms).</span></p></details>
+      <details><summary><span lang="pt">Q: O que é o AWS Student Builder Group?</span><span lang="en">Q: What is the AWS Student Builder Group?</span></summary><p><span lang="pt">Um programa da AWS de comunidades lideradas por estudantes. Na UFC Russas eu lidero o grupo para que estudantes aprendam AWS na prática.</span><span lang="en">An AWS program of student-led communities. At UFC Russas I lead the group so students learn AWS hands-on.</span></p></details>
+      <details><summary><span lang="pt">Q: Está aberto a oportunidades?</span><span lang="en">Q: Are you open to opportunities?</span></summary><p><span lang="pt">Sim: estágio ou início de carreira em infraestrutura em nuvem, presencial no Ceará ou remoto.</span><span lang="en">Yes: internships or early-career roles in cloud infrastructure, on-site in Ceará or remote.</span></p></details>
+    </div>
+    <div class="see reveal"><p><b>SEE ALSO</b></p><p class="ind dim"><a href="https://www.linkedin.com/in/alan-verass/" target="_blank" rel="noopener">linkedin(1)</a>, <a href="https://github.com/alan-veras" target="_blank" rel="noopener">github(1)</a>, <a href="mailto:alanvictorriou@gmail.com">email(5)</a></p></div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contact" class="sec alt">
+    <div class="sec-head reveal"><p class="file">alan/contact.md</p><h2 class="h-sec"><span lang="pt">Como me</span><span lang="en">How to</span> <span class="o"><span lang="pt">contatar</span><span lang="en">reach me</span></span></h2><p class="lead"><span lang="pt">Vagas, comunidade ou só trocar ideia sobre AWS.</span><span lang="en">Jobs, community, or just talking AWS.</span></p></div>
+    <div class="ctable reveal">
+      <a href="mailto:alanvictorriou@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><b>Email</b><span>alanvictorriou@gmail.com</span><em><span lang="pt">Disponível</span><span lang="en">Available</span></em><small><span lang="pt">Para propostas</span><span lang="en">For proposals</span></small></a>
+      <a href="https://www.linkedin.com/in/alan-verass/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><b>LinkedIn</b><span>/in/alan-verass</span><em><span lang="pt">Disponível</span><span lang="en">Available</span></em><small>Networking</small></a>
+      <a href="https://github.com/alan-veras" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19.9 5a4.9 4.9 0 0 0-.1-3.6s-1.1-.4-3.7 1.4a12.7 12.7 0 0 0-6.6 0C6.9 1 5.8 1.4 5.8 1.4A4.9 4.9 0 0 0 5.7 5a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><b>GitHub</b><span>/alan-veras</span><em><span lang="pt">Disponível</span><span lang="en">Available</span></em><small><span lang="pt">Projetos e pesquisa</span><span lang="en">Projects and research</span></small></a>
+      <a id="cv2" href="assets/cv-pt.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><b><span lang="pt">Currículo</span><span lang="en">Resume</span></b><span>PDF · PT / EN</span><em><span lang="pt">Atualizado</span><span lang="en">Updated</span></em><small>2026</small></a>
+    </div>
+    <div class="sess reveal">
+      <p>📍 Ceará, Brasil · <span lang="pt">aberto a remoto</span><span lang="en">open to remote</span></p>
+      <p>Session: AlanVeras PID: 2026 Uptime: ∞</p>
+      <p class="o">// Made with ☕ and least privilege</p>
+    </div>
+  </section>
 </main>
 
-<script type="importmap">
-{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-</script>
+<footer class="foot">
+  <div class="foot-row">
+    <a href="#top" class="brand"><span class="pr">&gt;_</span> ~$ AlanVeras</a>
+    <span class="dim">Ceará, Brasil</span>
+    <nav>
+      <a href="#writeup">WriteUp</a><a href="#research"><span lang="pt">Pesquisa</span><span lang="en">Research</span></a><a href="https://www.credly.com/badges/632302df-c65a-49af-9019-57c022fee21e" target="_blank" rel="noopener">Credly</a><a href="https://www.linkedin.com/in/alan-verass/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/alan-veras" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <span class="dim">© 2026 Alan Veras</span>
+  </div>
+  <p class="legal"><span lang="pt">AWS e o logo AWS são marcas da Amazon.com, Inc. ou de suas afiliadas, usadas aqui só para indicar a minha participação no programa AWS Student Builder Groups.</span><span lang="en">AWS and the AWS logo are trademarks of Amazon.com, Inc. or its affiliates, used here only to indicate my participation in the AWS Student Builder Groups program.</span></p>
+  <p class="teapot" id="teapot">Status: 418 I'm a teapot ☕</p>
+</footer>
 
-<script type="module">
-import * as THREE from 'three';
-
-const host = document.getElementById('scene');
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 100);
-camera.position.z = 15;
-
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-host.appendChild(renderer.domElement);
-
-// grafo de nos distribuidos numa esfera: cada no vira um ponto,
-// e pares proximos viram aresta. le como topologia de rede.
-const NODES = 150;
-const RADIUS = 7.2;
-const LINK_DIST = 3.1;
-
-const points = [];
-for (let i = 0; i < NODES; i++) {
-  // distribuicao de fibonacci pra espalhar sem aglomerar nos polos
-  const y = 1 - (i / (NODES - 1)) * 2;
-  const r = Math.sqrt(1 - y * y);
-  const theta = i * Math.PI * (3 - Math.sqrt(5));
-  points.push(new THREE.Vector3(
-    Math.cos(theta) * r * RADIUS,
-    y * RADIUS,
-    Math.sin(theta) * r * RADIUS
-  ));
-}
-
-const graph = new THREE.Group();
-scene.add(graph);
-
-// nos
-const nodeGeo = new THREE.BufferGeometry().setFromPoints(points);
-graph.add(new THREE.Points(nodeGeo, new THREE.PointsMaterial({
-  color: 0xffffff, size: 0.075, transparent: true, opacity: 0.85,
-  sizeAttenuation: true
-})));
-
-// arestas: calculadas uma unica vez, depois so o grupo inteiro gira
-const edges = [];
-for (let i = 0; i < NODES; i++) {
-  for (let j = i + 1; j < NODES; j++) {
-    if (points[i].distanceTo(points[j]) < LINK_DIST) edges.push(points[i], points[j]);
-  }
-}
-const edgeGeo = new THREE.BufferGeometry().setFromPoints(edges);
-graph.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({
-  color: 0xffffff, transparent: true, opacity: 0.14
-})));
-
-// pulso: um no aceso que salta pra outro no, tipo pacote atravessando a rede
-const pulseGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3()]);
-const pulse = new THREE.Points(pulseGeo, new THREE.PointsMaterial({
-  color: 0xffffff, size: 0.3, transparent: true, opacity: 1, sizeAttenuation: true
-}));
-graph.add(pulse);
-
-let hopFrom = points[0], hopTo = points[1], hopT = 0;
-function nextHop() {
-  hopFrom = hopTo;
-  const near = points.filter(p => p !== hopFrom && p.distanceTo(hopFrom) < LINK_DIST);
-  hopTo = near.length ? near[(Math.random() * near.length) | 0]
-                      : points[(Math.random() * NODES) | 0];
-  hopT = 0;
-}
-
-// icones de seguranca em wireframe, flutuando dos dois lados da esfera
-function wire(geo, angle = 22, opacity = 0.32) {
-  return new THREE.LineSegments(
-    new THREE.EdgesGeometry(geo, angle),
-    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity })
-  );
-}
-
-function padlock() {
-  const g = new THREE.Group();
-  g.add(wire(new THREE.BoxGeometry(1.5, 1.2, 0.7)));
-  const shackle = wire(new THREE.TorusGeometry(0.5, 0.1, 5, 12, Math.PI), 14);
-  shackle.position.y = 0.6;
-  g.add(shackle);
-  return g;
-}
-
-function shield() {
-  const s = new THREE.Shape();
-  s.moveTo(-0.85, 0.9);
-  s.lineTo(0.85, 0.9);
-  s.lineTo(0.85, -0.1);
-  s.quadraticCurveTo(0.85, -0.85, 0, -1.25);
-  s.quadraticCurveTo(-0.85, -0.85, -0.85, -0.1);
-  s.closePath();
-  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: false });
-  geo.center();
-  return wire(geo, 18);
-}
-
-function key() {
-  const g = new THREE.Group();
-  g.add(wire(new THREE.TorusGeometry(0.42, 0.09, 5, 12), 14));
-  const shaft = wire(new THREE.BoxGeometry(0.13, 1.3, 0.13));
-  shaft.position.y = -0.95;
-  g.add(shaft);
-  const tooth = wire(new THREE.BoxGeometry(0.38, 0.13, 0.13));
-  tooth.position.set(0.19, -1.45, 0);
-  g.add(tooth);
-  return g;
-}
-
-// caixa: le como container / imagem de infra
-const container = () => wire(new THREE.BoxGeometry(1.15, 1.15, 1.15));
-
-const icons = [
-  { obj: padlock(),   side: -1, ny:  0.34, spin: 0.22, bob: 0.9 },
-  { obj: container(), side: -1, ny: -0.38, spin: 0.30, bob: 1.3 },
-  { obj: shield(),    side:  1, ny:  0.36, spin: 0.19, bob: 1.1 },
-  { obj: key(),       side:  1, ny: -0.34, spin: 0.26, bob: 0.8 }
-];
-
-for (const it of icons) {
-  it.obj.scale.setScalar(0.9);
-  scene.add(it.obj);
-}
-
-// posiciona pelas bordas visiveis: em tela estreita nao ha margem, entao somem
-function placeIcons() {
-  const halfH = Math.tan(camera.fov * Math.PI / 360) * camera.position.z;
-  const halfW = halfH * camera.aspect;
-  const room = camera.aspect > 1.15;
-
-  for (const it of icons) {
-    it.obj.visible = room;
-    it.baseX = it.side * halfW * 0.66;
-    it.baseY = it.ny * halfH;
-    it.obj.position.set(it.baseX, it.baseY, -1);
-  }
-}
-placeIcons();
-
-// parallax: a cena inclina de leve seguindo o cursor / o dedo
-const target = { x: 0, y: 0 };
-const current = { x: 0, y: 0 };
-
-function aim(cx, cy) {
-  target.x = (cx / innerWidth - 0.5) * 0.6;
-  target.y = (cy / innerHeight - 0.5) * 0.6;
-}
-addEventListener('pointermove', e => aim(e.clientX, e.clientY), { passive: true });
-
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-  placeIcons();
-});
-
-const clock = new THREE.Clock();
-
-function frame() {
-  requestAnimationFrame(frame);
-  const dt = Math.min(clock.getDelta(), 0.05);
-
-  if (!reduced) {
-    graph.rotation.y += dt * 0.09;
-    graph.rotation.x += dt * 0.025;
-
-    hopT += dt * 1.6;
-    if (hopT >= 1) nextHop();
-    pulse.geometry.attributes.position.setXYZ(0,
-      ...hopFrom.clone().lerp(hopTo, hopT).toArray());
-    pulse.geometry.attributes.position.needsUpdate = true;
-
-    // cada icone gira no proprio ritmo e boia de leve
-    const t = clock.elapsedTime;
-    for (const it of icons) {
-      if (!it.obj.visible) continue;
-      it.obj.rotation.y += dt * it.spin;
-      it.obj.rotation.x = Math.sin(t * 0.3 * it.bob) * 0.16;
-      it.obj.position.y = it.baseY + Math.sin(t * it.bob * 0.55) * 0.42;
-    }
-  }
-
-  current.x += (target.x - current.x) * 0.045;
-  current.y += (target.y - current.y) * 0.045;
-
-  camera.position.x = current.x * 4;
-  camera.position.y = -current.y * 4;
-  camera.lookAt(0, 0, 0);
-
-  renderer.render(scene, camera);
-}
-frame();
-</script>
-
-<script>
-/* chuva de termos: colunas de texto descendo pelo fundo, mais apagadas no centro
-   pra nao brigar com o nome e os links. */
-(function () {
-  const cv = document.getElementById('rain');
-  if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const ctx = cv.getContext('2d');
-
-  const WORDS = ['kubectl', 'terraform', 'docker', 'systemd', 'nginx', 'journalctl',
-                 'ansible', 'helm', 'EC2', 'ECR', 'S3', 'Cloudflare',
-                 'GitHub Actions', 'ARQ/Redis', 'Postgres', 'uptime',
-                 'p95 latency', 'quality gate', 'Recall@5', 'LangGraph'];
-
-  const FONT = 10;
-  const STEP = 17;          // distancia vertical entre termos de uma coluna
-  const TRAIL = 11;         // quantos termos formam o rastro
-
-  let cols = [], dpr = 1;
-
-  function build() {
-    dpr = Math.min(devicePixelRatio, 2);
-    cv.width = innerWidth * dpr;
-    cv.height = innerHeight * dpr;
-    cv.style.width = innerWidth + 'px';
-    cv.style.height = innerHeight + 'px';
-    ctx.scale(dpr, dpr);
-    ctx.font = FONT + "px 'JetBrains Mono', monospace";
-
-    // texto so na borda extrema: adiante ficam os icones, e o miolo e do grafo
-    const gap = 88;
-    const band = Math.min(innerWidth * 0.1, 120);   // largura de cada faixa
-    cols = [];
-
-    for (let i = 0; i * gap < band; i++) {
-      const dx = i * gap + gap * 0.5;
-      // a coluna mais interna de cada faixa entra mais apagada, pra transicao suave
-      const fade = 1 - (dx / band) * 0.55;
-      for (const x of [dx, innerWidth - dx]) {
-        cols.push({
-          x,
-          // a faixa da direita escreve pra dentro, senao termos longos vazam pela borda
-          align: x > innerWidth / 2 ? 'right' : 'left',
-          y: Math.random() * (innerHeight + TRAIL * STEP),
-          speed: 22 + Math.random() * 26,
-          fade,
-          words: Array.from({ length: TRAIL },
-            () => WORDS[(Math.random() * WORDS.length) | 0])
-        });
-      }
-    }
-  }
-
-  let last = performance.now();
-
-  function tick(now) {
-    requestAnimationFrame(tick);
-    const dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-
-    // limpa de verdade: pintar preto por cima acumularia e esconderia a esfera.
-    // o rastro vem do alpha decrescente de cada termo, logo abaixo.
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-    for (const c of cols) {
-      c.y += c.speed * dt;
-
-      for (let k = 0; k < TRAIL; k++) {
-        const y = c.y - k * STEP;
-        if (y < 0 || y > innerHeight) continue;
-        // ponta de baixo acesa, cauda sumindo pra cima
-        const alpha = (1 - k / TRAIL) * 0.42 * c.fade;
-        ctx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
-        ctx.textAlign = c.align;
-        ctx.fillText(c.words[k], c.x, y);
-      }
-
-      if (c.y - TRAIL * STEP > innerHeight) {   // saiu inteira pela base
-        c.y = Math.random() * -160;
-        c.speed = 22 + Math.random() * 26;
-        for (let k = 0; k < TRAIL; k++) {
-          c.words[k] = WORDS[(Math.random() * WORDS.length) | 0];
-        }
-      }
-    }
-  }
-
-  addEventListener('resize', build);
-  build();
-  requestAnimationFrame(tick);
-})();
-</script>
-
+<div id="toast" role="status"></div>
+<script src="js/main.js"></script>
 </body>
 </html>
